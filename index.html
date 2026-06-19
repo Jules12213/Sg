@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patrimoine Bénin — Immobilier & Gestion à Cotonou</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --nuit:#1B3A4B;
+    --terracotta:#C9703D;
+    --sable:#F2E8D5;
+    --palmier:#2D6A4F;
+    --blanc:#FFFFFF;
+    --encre:#2A2622;
+    --gris:#7A736A;
+    --display: 'Fraunces', serif;
+    --body: 'Inter', sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--body);
+    color:var(--encre);
+    background:var(--blanc);
+    line-height:1.6;
+  }
+
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  /* === HEADER === */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(27,58,75,0.08);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 32px;max-width:1180px;margin:0 auto;
+  }
+  .logo{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:1.4rem;
+    color:var(--nuit);
+    letter-spacing:-0.01em;
+  }
+  .logo span{color:var(--terracotta);}
+  .nav-links{display:flex;gap:36px;align-items:center;}
+  .nav-links a{
+    font-size:0.95rem;font-weight:500;color:var(--encre);
+    position:relative;padding:4px 0;
+    transition:color 0.2s;
+  }
+  .nav-links a:hover{color:var(--terracotta);}
+  .nav-cta{
+    background:var(--nuit);color:var(--blanc)!important;
+    padding:11px 22px;border-radius:4px;
+    font-weight:600;font-size:0.9rem;
+    transition:background 0.2s;
+  }
+  .nav-cta:hover{background:var(--terracotta);}
+  .burger{display:none;background:none;border:none;cursor:pointer;}
+  .burger svg{stroke:var(--nuit);}
+
+  /* === HERO === */
+  .hero{
+    background:var(--nuit);
+    color:var(--blanc);
+    padding:90px 0 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-inner{
+    max-width:1180px;margin:0 auto;padding:0 32px 70px;
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;
+    align-items:center;
+  }
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--terracotta);margin-bottom:24px;
+  }
+  .hero-eyebrow::before{
+    content:'';width:24px;height:1px;background:var(--terracotta);
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-size:3.4rem;font-weight:600;line-height:1.08;
+    letter-spacing:-0.01em;
+    margin-bottom:24px;
+  }
+  .hero h1 em{font-style:italic;color:var(--terracotta);font-weight:500;}
+  .hero p.lead{
+    font-size:1.1rem;color:rgba(255,255,255,0.78);
+    max-width:480px;margin-bottom:36px;
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--terracotta);color:var(--blanc);
+    padding:15px 28px;border-radius:4px;font-weight:600;font-size:0.95rem;
+    transition:transform 0.2s, background 0.2s;
+    display:inline-block;
+  }
+  .btn-primary:hover{background:#b35f30;transform:translateY(-2px);}
+  .btn-ghost{
+    border:1px solid rgba(255,255,255,0.3);color:var(--blanc);
+    padding:15px 28px;border-radius:4px;font-weight:600;font-size:0.95rem;
+    transition:border-color 0.2s,background 0.2s;
+    display:inline-block;
+  }
+  .btn-ghost:hover{border-color:var(--blanc);background:rgba(255,255,255,0.06);}
+
+  .hero-stats{
+    display:flex;gap:36px;margin-top:56px;padding-top:28px;
+    border-top:1px solid rgba(255,255,255,0.14);
+  }
+  .stat-num{font-family:var(--display);font-size:2rem;font-weight:600;color:var(--terracotta);}
+  .stat-label{font-size:0.82rem;color:rgba(255,255,255,0.65);margin-top:2px;}
+
+  /* hero visual: quartiers map signature */
+  .quartiers-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:8px;padding:32px;
+  }
+  .quartiers-card h3{
+    font-family:var(--display);font-size:1.1rem;font-weight:500;
+    margin-bottom:6px;color:var(--sable);
+  }
+  .quartiers-card .sub{font-size:0.82rem;color:rgba(255,255,255,0.55);margin-bottom:22px;}
+  .quartier-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:13px 0;border-bottom:1px solid rgba(255,255,255,0.08);
+    font-size:0.92rem;
+  }
+  .quartier-row:last-child{border-bottom:none;}
+  .quartier-name{font-weight:600;}
+  .quartier-tag{
+    font-size:0.74rem;color:var(--terracotta);
+    background:rgba(201,112,61,0.14);padding:3px 10px;border-radius:20px;
+  }
+
+  /* === SECTIONS GENERIC === */
+  section{padding:96px 0;}
+  .section-head{max-width:600px;margin-bottom:56px;}
+  .eyebrow{
+    font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--palmier);margin-bottom:14px;display:block;
+  }
+  .section-head h2{
+    font-family:var(--display);font-size:2.3rem;font-weight:600;
+    color:var(--nuit);line-height:1.15;letter-spacing:-0.01em;
+  }
+  .section-head p{color:var(--gris);margin-top:16px;font-size:1.02rem;}
+
+  /* === SERVICES === */
+  .services{background:var(--sable);}
+  .services-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+  }
+  .service-card{
+    background:var(--blanc);
+    border-radius:8px;padding:36px 30px;
+    border:1px solid rgba(27,58,75,0.06);
+    transition:transform 0.25s, box-shadow 0.25s;
+  }
+  .service-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 20px 40px -16px rgba(27,58,75,0.18);
+  }
+  .service-icon{
+    width:46px;height:46px;border-radius:8px;
+    background:var(--nuit);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:22px;
+  }
+  .service-icon svg{width:22px;height:22px;stroke:var(--sable);}
+  .service-card h3{
+    font-family:var(--display);font-size:1.25rem;font-weight:600;
+    color:var(--nuit);margin-bottom:10px;
+  }
+  .service-card p{color:var(--gris);font-size:0.95rem;}
+  .service-num{
+    font-family:var(--display);font-size:0.85rem;color:var(--terracotta);
+    font-weight:600;margin-bottom:14px;display:block;
+  }
+
+  /* === BIENS (listings) === */
+  .listings-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+  }
+  .listing-card{
+    border-radius:10px;overflow:hidden;
+    border:1px solid rgba(27,58,75,0.08);
+    transition:box-shadow 0.25s;
+  }
+  .listing-card:hover{box-shadow:0 20px 40px -16px rgba(27,58,75,0.2);}
+  .listing-img{
+    height:200px;
+    background:linear-gradient(135deg,var(--nuit),var(--palmier));
+    position:relative;
+    display:flex;align-items:flex-end;padding:18px;
+  }
+  .listing-badge{
+    background:var(--blanc);color:var(--nuit);
+    font-size:0.72rem;font-weight:700;padding:5px 12px;border-radius:20px;
+    position:absolute;top:16px;left:16px;
+  }
+  .listing-body{padding:22px;}
+  .listing-loc{font-size:0.82rem;color:var(--terracotta);font-weight:600;margin-bottom:6px;}
+  .listing-body h4{font-family:var(--display);font-size:1.15rem;font-weight:600;color:var(--nuit);margin-bottom:10px;}
+  .listing-meta{display:flex;gap:16px;color:var(--gris);font-size:0.85rem;margin-bottom:16px;}
+  .listing-price{
+    display:flex;justify-content:space-between;align-items:center;
+    border-top:1px solid rgba(27,58,75,0.08);padding-top:16px;
+  }
+  .listing-price strong{font-family:var(--display);color:var(--nuit);font-size:1.1rem;}
+  .listing-price a{font-size:0.85rem;font-weight:600;color:var(--terracotta);}
+
+  /* === APPROCHE / PROCESS === */
+  .approche{background:var(--nuit);color:var(--blanc);}
+  .approche .section-head h2{color:var(--blanc);}
+  .approche .eyebrow{color:var(--terracotta);}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .step{padding:28px 0;border-top:2px solid rgba(255,255,255,0.15);}
+  .step-num{font-family:var(--display);font-size:1.6rem;color:var(--terracotta);font-weight:600;margin-bottom:14px;}
+  .step h4{font-size:1.05rem;font-weight:600;margin-bottom:8px;}
+  .step p{font-size:0.9rem;color:rgba(255,255,255,0.65);}
+
+  /* === TEMOIGNAGE === */
+  .temoignage{background:var(--sable);}
+  .quote-block{max-width:740px;margin:0 auto;text-align:center;}
+  .quote-block svg{width:36px;color:var(--terracotta);margin:0 auto 24px;}
+  .quote-block p{
+    font-family:var(--display);font-size:1.6rem;font-weight:500;
+    color:var(--nuit);line-height:1.4;margin-bottom:28px;
+  }
+  .quote-author{font-weight:600;color:var(--nuit);}
+  .quote-role{color:var(--gris);font-size:0.9rem;}
+
+  /* === CONTACT === */
+  .contact-grid{
+    display:grid;grid-template-columns:0.9fr 1.1fr;gap:64px;
+  }
+  .contact-info h2{
+    font-family:var(--display);font-size:2.1rem;font-weight:600;color:var(--nuit);
+    margin-bottom:18px;line-height:1.2;
+  }
+  .contact-info p{color:var(--gris);margin-bottom:32px;}
+  .contact-item{display:flex;gap:16px;margin-bottom:24px;align-items:flex-start;}
+  .contact-item .ic{
+    width:38px;height:38px;border-radius:6px;background:var(--sable);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .contact-item .ic svg{width:18px;height:18px;stroke:var(--terracotta);}
+  .contact-item strong{display:block;font-size:0.95rem;color:var(--nuit);margin-bottom:2px;}
+  .contact-item span{color:var(--gris);font-size:0.9rem;}
+
+  .form-card{
+    background:var(--sable);border-radius:10px;padding:40px;
+  }
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;font-size:0.85rem;font-weight:600;color:var(--nuit);margin-bottom:7px;
+  }
+  .field input, .field select, .field textarea{
+    width:100%;padding:12px 14px;border-radius:5px;
+    border:1px solid rgba(27,58,75,0.18);
+    background:var(--blanc);font-family:var(--body);font-size:0.95rem;
+    color:var(--encre);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:2px solid var(--terracotta);outline-offset:1px;border-color:transparent;
+  }
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .form-submit{
+    width:100%;background:var(--nuit);color:var(--blanc);
+    border:none;padding:15px;border-radius:5px;font-weight:600;font-size:0.95rem;
+    cursor:pointer;transition:background 0.2s;margin-top:8px;
+  }
+  .form-submit:hover{background:var(--terracotta);}
+  .form-note{font-size:0.78rem;color:var(--gris);margin-top:12px;text-align:center;}
+  .form-success{
+    display:none;background:rgba(45,106,79,0.1);border:1px solid var(--palmier);
+    color:var(--palmier);padding:14px;border-radius:6px;font-size:0.9rem;font-weight:600;
+    margin-top:16px;text-align:center;
+  }
+
+  /* === FOOTER === */
+  footer{background:#142C39;color:rgba(255,255,255,0.7);padding:64px 0 28px;}
+  .footer-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;
+  }
+  .footer-logo{font-family:var(--display);font-size:1.3rem;color:var(--blanc);margin-bottom:14px;}
+  .footer-logo span{color:var(--terracotta);}
+  .footer-col h5{color:var(--blanc);font-size:0.85rem;font-weight:600;margin-bottom:16px;text-transform:uppercase;letter-spacing:0.05em;}
+  .footer-col a{display:block;font-size:0.9rem;margin-bottom:10px;color:rgba(255,255,255,0.6);transition:color 0.2s;}
+  .footer-col a:hover{color:var(--terracotta);}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.1);padding-top:24px;
+    display:flex;justify-content:space-between;font-size:0.82rem;color:rgba(255,255,255,0.45);
+    flex-wrap:wrap;gap:12px;
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 900px){
+    .hero-inner{grid-template-columns:1fr;gap:40px;}
+    .hero h1{font-size:2.4rem;}
+    .services-grid, .listings-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:1fr;gap:40px;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+    .burger{display:block;}
+    .hero-stats{flex-wrap:wrap;gap:24px;}
+  }
+  @media (max-width:520px){
+    .field-row{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .hero{padding-top:80px;}
+    .wrap{padding:0 20px;}
+    .nav{padding:16px 20px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none!important;animation:none!important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">Patrimoine<span>Bénin</span></div>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#biens">Biens disponibles</a>
+      <a href="#approche">Notre approche</a>
+      <a href="#contact" class="nav-cta">Nous contacter</a>
+    </nav>
+    <button class="burger" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-eyebrow">Cotonou · Bénin</span>
+      <h1>Votre patrimoine immobilier, <em>géré avec rigueur</em>.</h1>
+      <p class="lead">Achat, vente, location et gestion locative à Cotonou. Une équipe locale qui connaît chaque quartier, chaque dossier, chaque détail qui compte.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Demander une estimation</a>
+        <a href="#biens" class="btn-ghost">Voir les biens disponibles</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">12+</div>
+          <div class="stat-label">années d'activité</div>
+        </div>
+        <div>
+          <div class="stat-num">340</div>
+          <div class="stat-label">biens gérés</div>
+        </div>
+        <div>
+          <div class="stat-num">6</div>
+          <div class="stat-label">quartiers couverts</div>
+        </div>
+      </div>
+    </div>
+    <div class="quartiers-card">
+      <h3>Quartiers couverts</h3>
+      <div class="sub">Zones où nous avons des biens actifs ce mois-ci</div>
+      <div class="quartier-row">
+        <span class="quartier-name">Cadjehoun</span>
+        <span class="quartier-tag">8 biens</span>
+      </div>
+      <div class="quartier-row">
+        <span class="quartier-name">Fidjrossè</span>
+        <span class="quartier-tag">5 biens</span>
+      </div>
+      <div class="quartier-row">
+        <span class="quartier-name">Akpakpa</span>
+        <span class="quartier-tag">11 biens</span>
+      </div>
+      <div class="quartier-row">
+        <span class="quartier-name">Calavi</span>
+        <span class="quartier-tag">7 biens</span>
+      </div>
+      <div class="quartier-row">
+        <span class="quartier-name">Haie Vive</span>
+        <span class="quartier-tag">4 biens</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Ce que nous faisons</span>
+      <h2>Quatre métiers, une seule équipe de confiance</h2>
+      <p>De la recherche du bien à la gestion locative au quotidien, nous accompagnons chaque étape de votre projet immobilier.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-num">01</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Vente immobilière</h3>
+        <p>Estimation juste, mise en valeur du bien, et négociation jusqu'à la signature notariée.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">02</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h3>Location</h3>
+        <p>Sélection rigoureuse des locataires, état des lieux détaillé, et bail conforme à la réglementation.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">03</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <h3>Gestion locative</h3>
+        <p>Encaissement des loyers, suivi technique, relations locataires : vous gardez le revenu, on garde le souci.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-num">04</span>
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Conseil & investissement</h3>
+        <p>Analyse de zone, rendement attendu, montage du dossier : pour investir avec les bons repères.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="biens">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Sélection du moment</span>
+      <h2>Biens disponibles à Cotonou et ses environs</h2>
+      <p>Une sélection actualisée chaque semaine. Contactez-nous pour une visite ou un dossier complet.</p>
+    </div>
+    <div class="listings-grid">
+      <div class="listing-card">
+        <div class="listing-img"><span class="listing-badge">À vendre</span></div>
+        <div class="listing-body">
+          <div class="listing-loc">Cadjehoun</div>
+          <h4>Villa 4 chambres, jardin clos</h4>
+          <div class="listing-meta"><span>4 ch.</span><span>3 sdb</span><span>320 m²</span></div>
+          <div class="listing-price">
+            <strong>95 000 000 F CFA</strong>
+            <a href="#contact">Voir le dossier →</a>
+          </div>
+        </div>
+      </div>
+      <div class="listing-card">
+        <div class="listing-img"><span class="listing-badge">À louer</span></div>
+        <div class="listing-body">
+          <div class="listing-loc">Fidjrossè</div>
+          <h4>Appartement standing, vue dégagée</h4>
+          <div class="listing-meta"><span>2 ch.</span><span>2 sdb</span><span>95 m²</span></div>
+          <div class="listing-price">
+            <strong>280 000 F CFA / mois</strong>
+            <a href="#contact">Voir le dossier →</a>
+          </div>
+        </div>
+      </div>
+      <div class="listing-card">
+        <div class="listing-img"><span class="listing-badge">À vendre</span></div>
+        <div class="listing-body">
+          <div class="listing-loc">Akpakpa</div>
+          <h4>Terrain titré, proche axe principal</h4>
+          <div class="listing-meta"><span>600 m²</span><span>Titre foncier</span></div>
+          <div class="listing-price">
+            <strong>42 000 000 F CFA</strong>
+            <a href="#contact">Voir le dossier →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="approche" id="approche">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Notre méthode</span>
+      <h2>Un parcours clair, du premier appel à la remise des clés</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>Échange initial</h4>
+        <p>On cerne votre besoin réel : budget, zone, délai, type de bien.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Sélection ciblée</h4>
+        <p>Nous proposons uniquement des biens vérifiés, avec documents en règle.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Visite & négociation</h4>
+        <p>Accompagnement sur place, négociation transparente du prix et des conditions.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Signature & suivi</h4>
+        <p>Sécurisation juridique du dossier, et suivi après transaction si besoin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="temoignage">
+  <div class="wrap">
+    <div class="quote-block">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.17 6A5.17 5.17 0 0 0 2 11.17V18h6.83v-6.83H4.83A2.17 2.17 0 0 1 7 9h.17zm10 0A5.17 5.17 0 0 0 12 11.17V18h6.83v-6.83h-4A2.17 2.17 0 0 1 17 9h.17z"/></svg>
+      <p>L'équipe a géré la location de notre immeuble familial pendant trois ans sans le moindre incident de paiement. Un vrai soulagement.</p>
+      <div class="quote-author">Marius A.</div>
+      <div class="quote-role">Propriétaire, quartier Akpakpa</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Parlons de votre projet</h2>
+        <p>Que vous achetiez, vendiez ou cherchiez un locataire fiable, notre équipe répond sous 24h.</p>
+        <div class="contact-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><strong>Bureau</strong><span>Cadjehoun, Cotonou, Bénin</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><strong>Téléphone</strong><span>+229 XX XX XX XX</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><strong>Email</strong><span>contact@patrimoinebenin.bj</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><strong>Horaires</strong><span>Lun–Sam, 8h–18h</span></div>
+        </div>
+      </div>
+      <div class="form-card">
+        <form id="contactForm">
+          <div class="field-row">
+            <div class="field">
+              <label for="nom">Nom complet</label>
+              <input type="text" id="nom" required placeholder="Votre nom">
+            </div>
+            <div class="field">
+              <label for="tel">Téléphone</label>
+              <input type="tel" id="tel" required placeholder="+229 ...">
+            </div>
+          </div>
+          <div class="field">
+            <label for="motif">Votre besoin</label>
+            <select id="motif">
+              <option>Acheter un bien</option>
+              <option>Vendre un bien</option>
+              <option>Louer un bien</option>
+              <option>Confier une gestion locative</option>
+              <option>Autre demande</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Décrivez votre projet en quelques mots"></textarea>
+          </div>
+          <button type="submit" class="form-submit">Envoyer ma demande</button>
+          <div class="form-note">Réponse garantie sous 24h ouvrées.</div>
+          <div class="form-success" id="formSuccess">Merci, votre demande a été enregistrée. Nous vous contactons sous peu.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Patrimoine<span>Bénin</span></div>
+        <p style="font-size:0.9rem;max-width:280px;color:rgba(255,255,255,0.55);">Agence immobilière locale, au service des propriétaires et locataires de Cotonou depuis plus de 12 ans.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="#services">Vente</a>
+        <a href="#services">Location</a>
+        <a href="#services">Gestion locative</a>
+        <a href="#services">Conseil</a>
+      </div>
+      <div class="footer-col">
+        <h5>Agence</h5>
+        <a href="#approche">Notre méthode</a>
+        <a href="#biens">Biens disponibles</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h5>Quartiers</h5>
+        <a href="#biens">Cadjehoun</a>
+        <a href="#biens">Fidjrossè</a>
+        <a href="#biens">Akpakpa</a>
+        <a href="#biens">Calavi</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Patrimoine Bénin. Tous droits réservés.</span>
+      <span>Cotonou, Bénin</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('formSuccess').style.display = 'block';
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
